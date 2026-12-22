@@ -1,6 +1,6 @@
 [project]
 name = "markdown-link-templates"
-version = "0.1.0"
+version = "1.0.0"
 description = "Python Markdown extension that turns references like GH#123 into links, for Zensical and MkDocs."
 authors = [{ name = "Richard Shadrach", email = "rhshadrach@gmail.com" }]
 readme = "README.md"
@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["markdown>=3.7"]
 keywords = ["autolinks", "links", "markdown", "mkdocs", "zensical"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",

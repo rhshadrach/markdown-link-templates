@@ -15,6 +15,11 @@ jobs:
       - name: Check that the tag matches the version in pyproject.toml
         run: test "$(uv version --short)" = "${GITHUB_REF_NAME#v}"
       - run: uv build
+      # Test the wheel itself, since CI only tests an editable install.
+      - run: >-
+          uv run --isolated --no-project --with dist/*.whl
+          --with pytest --with pymdown-extensions
+          pytest tests/test_extension.py
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: dist
