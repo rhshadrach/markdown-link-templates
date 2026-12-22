@@ -1,0 +1,40 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: $/.github/actions/setup
+      - run: uv run zensical build --clean --strict
+      # To preview a PR, download this from the run's page.
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: docs
+          path: site/
+      - uses: actions/upload-pages-artifact@v5.0.1
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write # Required to deploy to GitHub Pages
+    steps:
+      - uses: actions/deploy-pages@v5.0.1
+        id: deployment

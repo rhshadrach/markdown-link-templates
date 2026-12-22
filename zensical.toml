@@ -1,0 +1,57 @@
+# The documentation site. Preview it with `uv run zensical serve`.
+[project]
+site_name = "markdown-link-templates"
+site_url = "https://rhshadrach.github.io/markdown-link-templates/"
+site_description = "Turn references like GH#123 into links, for Zensical and MkDocs."
+repo_url = "https://github.com/rhshadrach/markdown-link-templates"
+repo_name = "rhshadrach/markdown-link-templates"
+
+nav = [
+  { "Getting started" = "index.md" },
+  { "Examples" = "examples.md" },
+  { "What is not linked" = "not-linked.md" },
+  { "Migrating" = "migrating.md" },
+]
+
+[project.theme]
+features = [
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+toc.permalink = true
+pymdownx.highlight = {}
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+# Fail the build if a section included from the README is missing.
+pymdownx.snippets.check_paths = true
+
+# The templates used by the live examples in docs/examples.md.
+[project.markdown_extensions.link_templates]
+templates = [
+  { prefix = "GH#", url = "https://github.com/pandas-dev/pandas/issues/<id>", id = "[0-9]+" },
+  { prefix = "CVE-", url = "https://nvd.nist.gov/vuln/detail/CVE-<id>", id = "[0-9]{4}-[0-9]{4,}" },
+  { prefix = "RFC ", url = "https://www.rfc-editor.org/rfc/rfc<id>", id = "[0-9]+" },
+  { prefix = "pandas v", url = "https://github.com/pandas-dev/pandas/releases/tag/v<id>", id = '[0-9]+(?:\.[0-9]+)+' },
+  { prefix = "commit ", url = "https://github.com/pandas-dev/pandas/commit/<id>", id = "[0-9a-f]{7,40}" },
+]

@@ -22,6 +22,7 @@ classifiers = [
 link_templates = "link_templates:LinkTemplatesExtension"
 
 [project.urls]
+Documentation = "https://rhshadrach.github.io/markdown-link-templates/"
 Source = "https://github.com/rhshadrach/markdown-link-templates"
 Changelog = "https://github.com/rhshadrach/markdown-link-templates/releases"
 Tracker = "https://github.com/rhshadrach/markdown-link-templates/issues"
