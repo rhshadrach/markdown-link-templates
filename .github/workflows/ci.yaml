@@ -15,12 +15,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.14"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: $/.github/actions/setup
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv run prek run --all-files --show-diff-on-failure
       - run: uv run pytest
       # The minimum version in pyproject.toml.
       - run: uv run --with markdown==3.7 pytest

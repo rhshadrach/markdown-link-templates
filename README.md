@@ -1,6 +1,6 @@
 # markdown-link-templates
 
-[![CI](https://github.com/rhshadrach/markdown-link-templates/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rhshadrach/markdown-link-templates/actions/workflows/ci.yml)
+[![CI](https://github.com/rhshadrach/markdown-link-templates/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/rhshadrach/markdown-link-templates/actions/workflows/ci.yaml)
 [![PyPI](https://img.shields.io/pypi/v/markdown-link-templates)](https://pypi.org/project/markdown-link-templates/)
 
 A [Python Markdown](https://python-markdown.github.io/) extension that turns
@@ -8,7 +8,12 @@ references like `GH#123` or `CVE-2026-1234` into links, using URL templates you
 define. It works with [Zensical](https://zensical.org/) and
 [MkDocs](https://www.mkdocs.org/).
 
+See the [documentation](https://rhshadrach.github.io/markdown-link-templates/) for
+more examples.
+
 ## Getting started
+
+<!-- --8<-- [start:getting-started] -->
 
 ```
 pip install markdown-link-templates
@@ -64,7 +69,11 @@ becomes:
   quotes if it contains backslashes, and `(?:...)` rather than `(...)` for groups.
   By default, an ID can contain letters, digits, underscores and inner hyphens.
 
+<!-- --8<-- [end:getting-started] -->
+
 ## What is not linked
+
+<!-- --8<-- [start:not-linked] -->
 
 References are left alone in code, existing links, image descriptions, URLs,
 paths (`docs/GH#1`) and attribute lists.
@@ -82,7 +91,11 @@ punctuation character in it: `GH\#123` or `CVE\-2026-1234`.
 References inside links written as raw HTML, such as `<a href="...">GH#1</a>`,
 are currently linked again. Use a Markdown link or a backslash there.
 
+<!-- --8<-- [end:not-linked] -->
+
 ## Migrating from mkdocs-argref-plugin
+
+<!-- --8<-- [start:migrating] -->
 
 Move the configuration from `plugins` to `markdown_extensions`, and rename:
 
@@ -102,6 +115,8 @@ The behavior differs in these ways:
 - `[TAG-1]` is linked, keeping the brackets, unless the page defines a link
   target for it.
 
+<!-- --8<-- [end:migrating] -->
+
 ## Development
 
 ```
@@ -112,6 +127,9 @@ uv run pytest
 
 `prek install` sets up the checks that run on each commit. To run them on
 everything, use `uv run prek run --all-files`.
+
+To preview the documentation, which includes sections of this README, use
+`uv run zensical serve`.
 
 ## License
 
