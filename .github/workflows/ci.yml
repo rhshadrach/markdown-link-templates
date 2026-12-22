@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
+    steps:
+      - uses: $/.github/actions/setup
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv run prek run --all-files --show-diff-on-failure
+      - run: uv run pytest
+      # The minimum version in pyproject.toml.
+      - run: uv run --with markdown==3.7 pytest

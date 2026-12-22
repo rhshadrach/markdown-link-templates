@@ -1,0 +1,19 @@
+name: Setup
+description: Check out the repository, then install uv and the dependencies.
+
+inputs:
+  python-version:
+    description: The Python version to use. By default, uv chooses one.
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v7.0.1
+
+    - uses: astral-sh/setup-uv@v10.4.2
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - run: uv sync --locked
+      shell: bash
